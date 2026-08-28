@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanAir India | Vehicular Pollution</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Figtree", sans-serif;
+      background: #f8f8f7;
+      color: #17231d;
+      transition: 0.3s;
+    }
+
+    body.dark {
+      background: #0a110d;
+      color: #eff8f1;
+    }
+
+    h1, h2, h3 {
+      font-family: "Outfit", sans-serif;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 18px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: 0.3s;
+    }
+
+    nav.scrolled {
+      background: rgba(255,255,255,.82);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 5px 25px rgba(0,0,0,.08);
+    }
+
+    body.dark nav.scrolled {
+      background: rgba(0,0,0,.65);
+    }
+
+    .logo {
+      font-family: "Outfit";
+      font-size: 25px;
+      font-weight: 800;
+      background: linear-gradient(90deg,#1b633f,#36a269);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: #21804e;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .theme-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: transparent;
+      font-size: 20px;
+    }
+
+    .cta {
+      background: #1c6944;
+      color: white;
+      padding: 12px 21px;
+      border-radius: 25px;
+      font-weight: 600;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 8% 70px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 550px;
+      height: 550px;
+      background: #bde6c8;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: .35;
+      right: -150px;
+      top: 100px;
+    }
+
+    body.dark .hero::before {
+      background: #1a633d;
+      opacity: .15;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 15px;
+      border-radius: 20px;
+      background: #e2f2e7;
+      color: #17623d;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 25px;
+    }
+
+    body.dark .tag {
+      background: #163b28;
+      color: #9be6b6;
+    }
+
+    .hero h1 {
+      font-size: clamp(45px, 7vw, 82px);
+      line-height: 1.02;
+      margin-bottom: 25px;
+      letter-spacing: -3px;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg,#17633e,#39a66a);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 650px;
+      font-size: 19px;
+      line-height: 1.7;
+      color: #526158;
+      margin-bottom: 35px;
+    }
+
+    body.dark .hero p {
+      color: #b4c1b8;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      padding: 15px 25px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .primary-btn {
+      background: #1c6944;
+      color: white;
+    }
+
+    .secondary-btn {
+      background: transparent;
+      border: 1px solid #b7c8bd;
+      color: inherit;
+    }
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .section-heading {
+      max-width: 700px;
+      margin-bottom: 55px;
+    }
+
+    .section-heading span {
+      color: #298b58;
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(35px,5vw,55px);
+      margin: 12px 0;
+    }
+
+    .section-heading p {
+      color: #647069;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    body.dark .section-heading p {
+      color: #aebbb2;
+    }
+
+    .intro {
+      background: #eef5ef;
+    }
+
+    body.dark .intro {
+      background: #0d1912;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .intro-text {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #59665e;
+    }
+
+    body.dark .intro-text {
+      color: #b4c1b8;
+    }
+
+    .stat-card {
+      padding: 35px;
+      border-radius: 25px;
+      background: white;
+      box-shadow: 0 15px 45px rgba(24,80,49,.08);
+    }
+
+    body.dark .stat-card {
+      background: #132119;
+    }
+
+    .stat-card h3 {
+      font-size: 48px;
+      color: #258451;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 25px;
+    }
+
+    .card {
+      padding: 32px;
+      border-radius: 25px;
+      background: white;
+      border: 1px solid #e5ece7;
+      transition: .3s;
+    }
+
+    body.dark .card {
+      background: #111d16;
+      border-color: #24372b;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 45px rgba(30,90,55,.12);
+    }
+
+    .icon {
+      width: 55px;
+      height: 55px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: #e1f2e7;
+      font-size: 25px;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #68736d;
+      line-height: 1.7;
+    }
+
+    body.dark .card p {
+      color: #aebbb2;
+    }
+
+    .city-section {
+      background: #f0f6f1;
+    }
+
+    body.dark .city-section {
+      background: #0d1811;
+    }
+
+    .city-buttons {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .city-btn {
+      padding: 12px 22px;
+      border-radius: 25px;
+      background: white;
+      border: 1px solid #d8e4db;
+      font-weight: 600;
+    }
+
+    body.dark .city-btn {
+      background: #17251c;
+      color: white;
+      border-color: #304436;
+    }
+
+    .city-btn.active {
+      background: #1d7048;
+      color: white;
+    }
+
+    .city-result {
+      padding: 45px;
+      border-radius: 30px;
+      background: #1b6240;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .aqi {
+      font-size: 70px;
+      font-family: "Outfit";
+      font-weight: 800;
+    }
+
+    .aqi-label {
+      font-size: 17px;
+      opacity: .8;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 850px;
+    }
+
+    .timeline-item {
+      border-left: 3px solid #29935b;
+      padding: 5px 0 45px 35px;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #29935b;
+      left: -9px;
+      top: 8px;
+    }
+
+    .year {
+      color: #29935b;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .timeline-item h3 {
+      font-size: 25px;
+      margin: 8px 0;
+    }
+
+    .timeline-item p {
+      color: #667169;
+      line-height: 1.7;
+    }
+
+    body.dark .timeline-item p {
+      color: #aebbb2;
+    }
+
+    .counter-section {
+      background: linear-gradient(135deg,#17603c,#319a62);
+      color: white;
+    }
+
+    .counter-section .section-heading span,
+    .counter-section .section-heading p {
+      color: #d5f2df;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 20px;
+    }
+
+    .counter {
+      padding: 30px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 20px;
+      background: rgba(255,255,255,.08);
+    }
+
+    .counter strong {
+      display: block;
+      font-family: "Outfit";
+      font-size: 45px;
+    }
+
+    .counter span {
+      opacity: .85;
+    }
+
+    .reel {
+      text-align: center;
+    }
+
+    .video-box {
+      max-width: 700px;
+      margin: auto;
+      border-radius: 25px;
+      overflow: hidden;
+      background: #111;
+      aspect-ratio: 16/9;
+      display: grid;
+      place-items: center;
+      color: white;
+    }
+
+    .play {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: white;
+      color: #17603c;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+    }
+
+    footer {
+      padding: 50px 8%;
+      background: #10251a;
+      color: white;
+      text-align: center;
+    }
+
+    footer .logo {
+      margin-bottom: 15px;
+      display: inline-block;
+    }
+
+    .chat-button {
+      position: fixed;
+      right: 25px;
+      bottom: 25px;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: #1d7048;
+      color: white;
+      font-size: 25px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.25);
+      z-index: 1000;
+    }
+
+    .chat-window {
+      display: none;
+      position: fixed;
+      right: 25px;
+      bottom: 100px;
+      width: 330px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 15px 50px rgba(0,0,0,.2);
+      overflow: hidden;
+      z-index: 999;
+    }
+
+    body.dark .chat-window {
+      background: #17231c;
+      color: white;
+    }
+
+    .chat-header {
+      background: #1d7048;
+      color: white;
+      padding: 18px;
+      font-weight: 700;
+    }
+
+    .chat-body {
+      padding: 20px;
+      height: 220px;
+    }
+
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #ddd;
+    }
+
+    .chat-input input {
+      flex: 1;
+      border: none;
+      padding: 15px;
+      outline: none;
+      background: transparent;
+      color: inherit;
+    }
+
+    .chat-input button {
+      padding: 15px;
+      background: #1d7048;
+      color: white;
+    }
+
+    @media(max-width:800px) {
+      .nav-links,
+      nav .cta {
+        display: none;
+      }
+
+      .intro-grid,
+      .cards,
+      .counter-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-left: 6%;
+        padding-right: 6%;
+      }
+
+      section {
+        padding: 75px 6%;
+      }
+
+      .city-result {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .chat-window {
+        width: calc(100% - 30px);
+        right: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav id="navbar">
+    <div class="logo">CleanAir India</div>
+
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#solutions">Solutions</a></li>
+      <li><a href="#measures">Measures</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="theme-btn" onclick="toggleTheme()" id="themeIcon">🌙</button>
+      <button class="cta" onclick="document.querySelector('#cities').scrollIntoView({behavior:'smooth'})">
+        Explore Data
+      </button>
+    </div>
+  </nav>
+
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+
+      <div class="tag">🇮🇳 India's Air Quality Crisis</div>
+
+      <h1>
+        Cleaner Air.<br>
+        <span class="gradient">Healthier India.</span>
+      </h1>
+
+      <p>
+        Understanding the impact of vehicular emissions on air quality
+        and discovering technology-driven solutions for cleaner,
+        healthier cities across India.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="primary-btn"
+          onclick="document.querySelector('#data').scrollIntoView({behavior:'smooth'})">
+          Explore Air Quality →
+        </button>
+
+        <button class="secondary-btn"
+          onclick="document.querySelector('#solutions').scrollIntoView({behavior:'smooth'})">
+          Discover Solutions
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- INTRODUCTION / DATA -->
+  <section id="data" class="intro">
+    <div class="section-heading">
+      <span>Understanding the Problem</span>
+      <h2>Vehicular pollution is changing the air we breathe.</h2>
+    </div>
+
+    <div class="intro-grid">
+
+      <div class="intro-text">
+        <p>
+          India's rapid urbanisation and increasing number of vehicles
+          have significantly affected air quality. Major cities such as
+          Delhi, Mumbai, Bengaluru and Kolkata face serious pollution
+          challenges.
+        </p>
+
+        <br>
+
+        <p>
+          Vehicles release harmful gases and particulate matter through
+          fuel combustion. These pollutants contribute to respiratory
+          problems, environmental damage and reduced quality of life.
+        </p>
+      </div>
+
+      <div class="stat-card">
+        <h3>PM2.5</h3>
+        <p>
+          Fine particulate matter smaller than 2.5 micrometres can
+          penetrate deep into the respiratory system.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- IMPACT -->
+  <section id="impact">
+
+    <div class="section-heading">
+      <span>Impact</span>
+      <h2>Pollution affects more than just the air.</h2>
+      <p>
+        Vehicular emissions create consequences across health,
+        environment and the economy.
+      </p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="icon">❤️</div>
+        <h3>Health</h3>
+        <p>
+          Air pollution can increase respiratory problems and negatively
+          affect cardiovascular health.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🌱</div>
+        <h3>Environment</h3>
+        <p>
+          Vehicle emissions contribute to smog, climate change and
+          degradation of urban ecosystems.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📈</div>
+        <h3>Economy</h3>
+        <p>
+          Pollution creates healthcare costs, productivity losses and
+          economic pressure on communities.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SOLUTIONS -->
+  <section id="solutions" class="intro">
+
+    <div class="section-heading">
+      <span>Technology & Solutions</span>
+      <h2>Technology can help us build cleaner cities.</h2>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="icon">⚡</div>
+        <h3>Electric Vehicles</h3>
+        <p>
+          EVs can reduce tailpipe emissions and support cleaner urban
+          transportation.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🚦</div>
+        <h3>Smart Traffic</h3>
+        <p>
+          Intelligent traffic management can reduce congestion and
+          unnecessary vehicle idling.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🔋</div>
+        <h3>Clean Energy</h3>
+        <p>
+          Combining electric mobility with renewable energy can create
+          a cleaner transportation ecosystem.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- GOVERNMENT MEASURES -->
+  <section id="measures">
+
+    <div class="section-heading">
+      <span>Government Measures</span>
+      <h2>India's journey toward cleaner mobility.</h2>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="year">2020</div>
+        <h3>BS-VI Emission Standards</h3>
+        <p>
+          Stricter vehicle emission standards were introduced to reduce
+          pollutants from new vehicles.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">2019</div>
+        <h3>National Clean Air Programme</h3>
+        <p>
+          A national framework was launched to improve air quality in
+          cities across India.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">2017</div>
+        <h3>Electric Mobility Push</h3>
+        <p>
+          Policies supporting electric mobility began receiving greater
+          national attention.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CITY COMPARISON -->
+  <section id="cities" class="city-section">
+
+    <div class="section-heading">
+      <span>City Comparison</span>
+      <h2>Compare air quality across major cities.</h2>
+      <p>
+        Select a city to see a sample AQI comparison.
+      </p>
+    </div>
+
+    <div class="city-buttons">
+      <button class="city-btn active" onclick="showCity('Delhi',245,this)">
+        Delhi
+      </button>
+
+      <button class="city-btn" onclick="showCity('Mumbai',178,this)">
+        Mumbai
+      </button>
+
+      <button class="city-btn" onclick="showCity('Bangalore',124,this)">
+        Bangalore
+      </button>
+    </div>
+
+    <div class="city-result">
+      <div>
+        <h3 id="cityName">Delhi</h3>
+        <p class="aqi-label">Air Quality Index</p>
+      </div>
+
+      <div>
+        <div class="aqi" id="aqiValue">245</div>
+        <p class="aqi-label">AQI</p>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- COUNTERS -->
+  <section class="counter-section">
+
+    <div class="section-heading">
+      <span>Key Statistics</span>
+      <h2>Every action can make a difference.</h2>
+      <p>
+        Small changes in transportation and urban planning can create
+        measurable improvements.
+      </p>
+    </div>
+
+    <div class="counter-grid">
+
+      <div class="counter">
+        <strong data-target="20">0%</strong>
+        <span>Emission reduction potential</span>
+      </div>
+
+      <div class="counter">
+        <strong data-target="50000">0+</strong>
+        <span>Cleaner mobility opportunities</span>
+      </div>
+
+      <div class="counter">
+        <strong data-target="500">0+</strong>
+        <span>Cleaner cities target</span>
+      </div>
+
+      <div class="counter">
+        <strong data-target="80">0%</strong>
+        <span>Future clean mobility goal</span>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- INSTAGRAM REEL -->
+  <section class="reel">
+
+    <div class="section-heading" style="margin-left:auto;margin-right:auto;">
+      <span>Awareness</span>
+      <h2>Spread the message.</h2>
+      <p>
+        Use social media and digital awareness campaigns to educate
+        communities about air pollution.
+      </p>
+    </div>
+
+    <div class="video-box">
+      <div>
+        <div class="play">▶</div>
+        <p style="margin-top:15px;">
+          Air Quality Awareness Reel
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div class="logo">CleanAir India</div>
+
+    <p>
+      Technology • Awareness • Sustainable Mobility
+    </p>
+
+    <p style="margin-top:20px;opacity:.6;">
+      © 2026 CleanAir India | Educational Project
+    </p>
+
+  </footer>
+
+
+  <!-- CHATBOT -->
+  <button class="chat-button" onclick="toggleChat()">💬</button>
+
+  <div class="chat-window" id="chatWindow">
+
+    <div class="chat-header">
+      CleanAir AI Assistant
+    </div>
+
+    <div class="chat-body" id="chatBody">
+      <p>
+        👋 Hi! Ask me anything about PM2.5, AQI, vehicular pollution
+        or clean transportation.
+      </p>
+    </div>
+
+    <div class="chat-input">
+      <input
+        id="chatInput"
+        placeholder="Ask about PM2.5..."
+        onkeydown="if(event.key==='Enter') sendChat()"
+      >
+
+      <button onclick="sendChat()">Send</button>
+    </div>
+
+  </div>
+
+
+  <script>
+
+    /* NAVBAR */
+
+    window.addEventListener("scroll", () => {
+      const nav = document.getElementById("navbar");
+
+      if (window.scrollY > 20) {
+        nav.classList.add("scrolled");
+      } else {
+        nav.classList.remove("scrolled");
+      }
+    });
+
+
+    /* DARK MODE */
+
+    function toggleTheme() {
+
+      document.body.classList.toggle("dark");
+
+      const icon = document.getElementById("themeIcon");
+
+      if (document.body.classList.contains("dark")) {
+        icon.textContent = "☀️";
+      } else {
+        icon.textContent = "🌙";
+      }
+    }
+
+
+    /* CITY COMPARISON */
+
+    function showCity(city, aqi, button) {
+
+      document.getElementById("cityName").textContent = city;
+      document.getElementById("aqiValue").textContent = aqi;
+
+      document.querySelectorAll(".city-btn")
+        .forEach(btn => btn.classList.remove("active"));
+
+      button.classList.add("active");
+    }
+
+
+    /* COUNTER ANIMATION */
+
+    const counters = document.querySelectorAll("[data-target]");
+
+    const observer = new IntersectionObserver(entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          const counter = entry.target;
+          const target = Number(counter.dataset.target);
+
+          let current = 0;
+
+          const step = target / 60;
+
+          function update() {
+
+            current += step;
+
+            if (current < target) {
+
+              counter.textContent =
+                Math.floor(current).toLocaleString() +
+                (target === 20 || target === 80 ? "%" : "+");
+
+              requestAnimationFrame(update);
+
+            } else {
+
+              counter.textContent =
+                target.toLocaleString() +
+                (target === 20 || target === 80 ? "%" : "+");
+            }
+          }
+
+          update();
+
+          observer.unobserve(counter);
+        }
+
+      });
+
+    }, { threshold: .5 });
+
+
+    counters.forEach(counter => observer.observe(counter));
+
+
+    /* CHATBOT */
+
+    function toggleChat() {
+
+      const chat = document.getElementById("chatWindow");
+
+      if (chat.style.display === "block") {
+        chat.style.display = "none";
+      } else {
+        chat.style.display = "block";
+      }
+    }
+
+
+    function sendChat() {
+
+      const input = document.getElementById("chatInput");
+      const body = document.getElementById("chatBody");
+
+      const question = input.value.trim();
+
+      if (!question) return;
+
+      body.innerHTML += `
+        <p style="
+          margin-top:15px;
+          background:#e1f2e7;
+          padding:10px;
+          border-radius:10px;
+        ">
+          <b>You:</b> ${question}
+        </p>
+      `;
+
+      input.value = "";
+
+      setTimeout(() => {
+
+        let answer =
+          "PM2.5 refers to fine particulate matter smaller than 2.5 micrometres. It can penetrate deep into the respiratory system and is an important air-quality indicator.";
+
+        if (question.toLowerCase().includes("aqi")) {
+          answer =
+            "AQI stands for Air Quality Index. It communicates how clean or polluted the air is and the potential health effects.";
+        }
+
+        if (question.toLowerCase().includes("vehicle")) {
+          answer =
+            "Vehicles can release particulate matter, nitrogen oxides, carbon monoxide and other pollutants. Electric vehicles can help reduce tailpipe emissions.";
+        }
+
+        body.innerHTML += `
+          <p style="
+            margin-top:15px;
+            background:#f0f4f1;
+            padding:10px;
+            border-radius:10px;
+          ">
+            <b>AI:</b> ${answer}
+          </p>
+        `;
+
+        body.scrollTop = body.scrollHeight;
+
+      }, 700);
+    }
+
+  </script>
+
+</body>
+</html>
